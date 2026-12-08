@@ -15,7 +15,6 @@ def _get_list_products_fields():
 
     mast = MastMissions()
 
-    global list_products
     if len(list_products) > 0:
         return list_products
 
