@@ -26,6 +26,7 @@ def _get_list_products_fields():
         list_products.extend([dict(
             name=name,
             data_type=products[name].dtype,
+            description=""  # TODO: extract column metadata description when available via DAAPI
         ) for name in products.colnames])
 
     return list_products
