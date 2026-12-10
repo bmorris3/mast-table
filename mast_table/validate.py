@@ -1,6 +1,8 @@
-import logging
 import json
+import logging
 import os
+import warnings
+from astroquery.exceptions import MaxResultsWarning
 
 
 # locations for metadata from MissionMAST:
@@ -19,9 +21,13 @@ def _get_list_products_fields():
         return list_products
 
     for mission in missions:
-        logging.warning(f"Searching for list_products fields for {mission=}")
+        logging.info(f"Searching for list_products fields for {mission=}")
         mast.mission = mission
-        obs = mast.query_criteria(limit=1)
+
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', MaxResultsWarning)
+            obs = mast.query_criteria(limit=1)
+
         products = mast.get_product_list(obs)
         list_products.extend([dict(
             name=name,
