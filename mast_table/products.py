@@ -126,7 +126,7 @@ class Product:
             elif mast_aladin and not jdaviz:
                 app = 'mast-aladin'
             else:
-                app = 'jdaivz or mast-aladin'
+                app = 'jdaviz or mast-aladin'
 
             warnings.warn(
                 f"Data product {self.filename} can not be loaded into {app}. "
@@ -145,17 +145,21 @@ class Product:
 
                 jdaviz.load(self.product_stream, loader='object', format=self.format)
 
-                if pan_zoom:
-                    from jdaviz.configs.imviz.plugins.viewers import ImvizImageView
+                # `pan_zoom` requires viewer to be WCS linked
+                # orientation = jdaviz.plugins['Orientation']
+                # orientation.align_by = 'WCS'
 
-                    # find the first image viewer:
-                    for _, viewer in jdaviz.viewers.items():
-                        if isinstance(viewer, ImvizImageView):
-                            break
+                # if pan_zoom:
+                #     from jdaviz.configs.imviz.plugins.viewers import ImvizImageView
 
-                        glue_image_viewer = viewer._obj.glue_viewer
+                #     # find the first image viewer:
+                #     for _, viewer in jdaviz.viewers.items():
+                #         if isinstance(viewer, ImvizImageView):
+                #             break
 
-                    self.pan_zoom(glue_image_viewer)
+                #         glue_image_viewer = viewer._obj.glue_viewer
+
+                #     self.pan_zoom(glue_image_viewer)
 
                 return
 
@@ -278,11 +282,8 @@ class Product:
 
         Expects JWST catalog to have a 'sky_centroid' mixin column.
         """
-
-        # compute center coordinate
-        ra = table['sky_centroid'].ra.degree
-        dec = table['sky_centroid'].dec.degree
-
+        ra = self.product_stream['sky_centroid_ra']
+        dec = self.product_stream['sky_centroid_dec']
         app.set_viewport(**_viewport_from_ra_dec(ra, dec))
 
 
@@ -310,6 +311,7 @@ def _viewport_from_ra_dec(ra, dec):
         ra_range = abs(ra_max - ra_min) * u.deg
         wrapped_ra_range = Angle(ra_range).wrap_at(180 * u.deg)
         fov = abs(wrapped_ra_range)
+
     elif len(ra) == 1:
         center = SkyCoord(ra=ra[0], dec=dec[0], unit=u.deg)
         fov = 0.1 * u.deg

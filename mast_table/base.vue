@@ -87,18 +87,6 @@ import Spinner from './components/spinner.vue'
       </v-menu>
 
       <div v-if="mission == 'list_products' && enable_load_in_app">
-        <!-- <v-tooltip location="top">
-        <template v-slot:activator="{ props }">
-          <v-btn
-            v-bind="props"
-            :disabled="selected_rows.length === 0"
-            class="open-in elevation-1"
-            @click="open_selected_rows_in_aladin"
-            ><v-icon>mdi-open-in-app</v-icon>aladin</v-btn>
-          </template>
-          <div style="text-align: center;">Download, open selected products in<br />mast-aladin. If not visible, call:<br />import mast_aladin;<br />mast_aladin.gca().show()</div>
-        </v-tooltip> -->
-
         <v-tooltip location="top">
         <template v-slot:activator="{ props }">
           <v-btn
@@ -124,7 +112,7 @@ import Spinner from './components/spinner.vue'
               aladin
           </v-btn>
         </template>
-          <div style="text-align: center;">Download, open selected products in<br />mast-aladin. If not visible, call:<br />import mast_aladin;<br />mast_aladin.gca().show()</div>
+          <div style="text-align: center;">Stream selected products into<br />mast-aladin. If not visible, call:<br />import mast_aladin;<br />mast_aladin.gca().show()</div>
         </v-tooltip>
 
         <v-tooltip location="top">
@@ -152,7 +140,7 @@ import Spinner from './components/spinner.vue'
               jdaviz
           </v-btn>
         </template>
-        <div style="text-align: center;">Download, open selected products in<br />jdaviz. If not visible, call:<br />import jdaviz; jdaviz.show()</div>
+        <div style="text-align: center;">Stream selected products into<br />jdaviz. If not visible, call:<br />import jdaviz; jdaviz.show()</div>
         </v-tooltip>
       </div>
     </div>
